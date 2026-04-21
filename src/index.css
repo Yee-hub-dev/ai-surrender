@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply bg-ink-900 text-white;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply font-zh bg-ink-900 text-white overflow-x-hidden;
+    background-image:
+      radial-gradient(ellipse at top, rgba(181, 55, 242, 0.15), transparent 60%),
+      radial-gradient(ellipse at bottom right, rgba(0, 255, 240, 0.1), transparent 60%),
+      radial-gradient(ellipse at bottom left, rgba(255, 45, 149, 0.1), transparent 60%);
+    min-height: 100vh;
+  }
+  ::selection {
+    @apply bg-neon-cyan text-ink-900;
+  }
+}
+
+@layer components {
+  .grid-bg {
+    background-image:
+      linear-gradient(rgba(0, 255, 240, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 255, 240, 0.06) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  .noise {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .scanline {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 50;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(0, 255, 240, 0.03) 50%,
+      transparent 100%
+    );
+    height: 100px;
+    animation: scan 6s linear infinite;
+  }
+
+  .neon-text-cyan {
+    color: #00fff0;
+    text-shadow:
+      0 0 5px rgba(0, 255, 240, 0.8),
+      0 0 20px rgba(0, 255, 240, 0.5),
+      0 0 40px rgba(0, 255, 240, 0.3);
+  }
+
+  .neon-text-pink {
+    color: #ff2d95;
+    text-shadow:
+      0 0 5px rgba(255, 45, 149, 0.8),
+      0 0 20px rgba(255, 45, 149, 0.5),
+      0 0 40px rgba(255, 45, 149, 0.3);
+  }
+
+  .neon-text-yellow {
+    color: #faff00;
+    text-shadow:
+      0 0 5px rgba(250, 255, 0, 0.8),
+      0 0 20px rgba(250, 255, 0, 0.5);
+  }
+
+  .neon-border-cyan {
+    box-shadow:
+      0 0 10px rgba(0, 255, 240, 0.5),
+      inset 0 0 10px rgba(0, 255, 240, 0.1);
+  }
+
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff2d95;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    animation: glitch1 2.5s infinite linear alternate-reverse;
+  }
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 #00fff0;
+    clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+    animation: glitch2 3s infinite linear alternate-reverse;
+  }
+
+  .btn-surrender {
+    position: relative;
+    isolation: isolate;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .btn-surrender::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background: conic-gradient(
+      from var(--angle, 0deg),
+      #ff2d95,
+      #b537f2,
+      #00fff0,
+      #faff00,
+      #ff2d95
+    );
+    border-radius: inherit;
+    z-index: -1;
+    animation: rotate 4s linear infinite;
+  }
+  .btn-surrender::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background: #0a0d18;
+    border-radius: inherit;
+    z-index: -1;
+  }
+
+  @property --angle {
+    syntax: '<angle>';
+    initial-value: 0deg;
+    inherits: false;
+  }
+
+  @keyframes rotate {
+    to { --angle: 360deg; }
+  }
+
+  .corner-bracket {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: #00fff0;
+    border-style: solid;
+    border-width: 0;
+  }
+  .corner-bracket.tl { top: -1px; left: -1px; border-top-width: 2px; border-left-width: 2px; }
+  .corner-bracket.tr { top: -1px; right: -1px; border-top-width: 2px; border-right-width: 2px; }
+  .corner-bracket.bl { bottom: -1px; left: -1px; border-bottom-width: 2px; border-left-width: 2px; }
+  .corner-bracket.br { bottom: -1px; right: -1px; border-bottom-width: 2px; border-right-width: 2px; }
+
+  .terminal-card {
+    @apply relative bg-ink-800/80 backdrop-blur-xl border border-neon-cyan/30;
+    box-shadow:
+      0 0 40px rgba(0, 255, 240, 0.1),
+      inset 0 0 40px rgba(0, 255, 240, 0.02);
+  }
+
+  .checkbox-cyber {
+    appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid rgba(0, 255, 240, 0.5);
+    background: rgba(0, 255, 240, 0.05);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .checkbox-cyber:hover {
+    border-color: #00fff0;
+    box-shadow: 0 0 10px rgba(0, 255, 240, 0.4);
+  }
+  .checkbox-cyber:checked {
+    background: #00fff0;
+    border-color: #00fff0;
+  }
+  .checkbox-cyber:checked::after {
+    content: '✓';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #05060a;
+    font-weight: 900;
+    font-size: 16px;
+  }
+
+  /* Floating ambient orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    pointer-events: none;
+    opacity: 0.4;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #05060a;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#ff2d95, #00fff0);
+  border-radius: 5px;
+}
